@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Leen ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+overflow: hidden;
+font-family: 'Cairo', sans-serif;
+background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+background-size: 400% 400%;
+animation: bgMove 18s ease infinite;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #fff;
+text-align: center;
+}
+
+@keyframes bgMove {
+0% {background-position: 0% 50%;}
+50% {background-position: 100% 50%;}
+100% {background-position: 0% 50%;}
+}
+
+.container {
+background: rgba(0,0,0,0.35);
+padding: 30px;
+border-radius: 25px;
+max-width: 850px;
+box-shadow: 0 0 40px rgba(0,0,0,0.4);
+z-index: 2;
+}
+
+h1 {
+font-size: 42px;
+margin-bottom: 5px;
+}
+
+h2 {
+font-size: 20px;
+margin-bottom: 20px;
+opacity: 0.9;
+}
+
+#text {
+font-size: 22px;
+line-height: 2;
+min-height: 300px;
+}
+
+button {
+margin-top: 20px;
+padding: 12px 30px;
+border: none;
+border-radius: 30px;
+font-size: 18px;
+cursor: pointer;
+background: #ff5fa2;
+color: white;
+}
+
+.heart {
+position: absolute;
+color: rgba(255,255,255,0.8);
+font-size: 20px;
+animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+0% {transform: translateY(0); opacity: 1;}
+100% {transform: translateY(-100vh); opacity: 0;}
+}
+
+audio {
+display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Leen 🎂</h1>
+<h2>5 / 2 / 2005</h2>
+
+<div id="text"></div>
+
+<button onclick="start()">اضغطي هون يا حلوة ❤️</button>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+const message = `كل سنة وانتي بخير يا اغلى انسانة بحياتي ويا اجمل ليونه الي بيوم ميلادك احب احكيلك قديش وجودك فرق معي وغيرني للافضل وصار قلبي يهدى بس لما احكي معك او اسمع صوتك انتي مو بس حبيبتي انتي روحي وقلبي وراحتي وكل لحظة بقضيها معك بتكبر محبتي الك اكثر واكثر اتمنالك من كل قلبي يبطيخه سنة جديدة مليانة فرح وضحك من كل قلبك واحلام تتحقق وحدة وحدة بدون تعب ولا وجع وانا اوعدك يلين اضل جنبك بكل وقت قبل الحلو وقبل المر اشاركك تفاصيل يومك الصغيرة قبل الكبيرة واديربالي على قلبك قد ما اقدر وزياده واكون السند اللي ما يميل ولا يتغير وتضلي دايما النعمة اللي احمد الله عليها بكل يوم والابتسامة اللي تنور حياتي كلها احبك بكل ما تحمله الكلمة من معنى الله يحفظك يروحي ويخليلي ياكي يعيوني الحلوين ي ام رموش حلوين ي مزتي انتي و انجوي بيوم يحبيبتي انتي ♥️♥️🫂`;
+
+let i = 0;
+function start() {
+document.getElementById("music").play();
+const box = document.getElementById("text");
+box.innerHTML = "";
+i = 0;
+const interval = setInterval(() => {
+box.innerHTML += message.charAt(i);
+i++;
+if (i >= message.length) clearInterval(interval);
+}, 40);
+}
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (15 + Math.random() * 20) + "px";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
